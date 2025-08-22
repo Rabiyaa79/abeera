@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday, Abeera Awan 🎈</title>
+<style>
+  :root{--bg1:#ffe6f3; --bg2:#ffdff5; --ink:#2e2a2a; --ink-soft:#6a5d5d; --accent:#ff5fa2; --accent2:#ff9ad2; --pill:#fff}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:var(--ink); overflow-x:hidden}
+  .wrap{max-width:980px; margin:auto; padding:36px 18px 100px}
+  .sky{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
+  .sky .balloon{--x:50; --size:70; --hue:330; --rise:22s; --sway:7s; position:absolute; left:calc(var(--x)*1%); bottom:-130px; width:calc(var(--size)*1px); height:calc(var(--size)*1.35px); background:radial-gradient(circle at 30% 30%, #fff6 0 26%, transparent 27%), hsl(var(--hue) 90% 70%); border-radius:50% 50% 48% 48%/58% 58% 42% 42%; box-shadow:0 10px 24px #0001; animation:rise var(--rise) linear infinite, sway var(--sway) ease-in-out infinite}
+  .sky .balloon::after{content:""; position:absolute; left:50%; top:99%; width:2px; height:120px; background:#0002; transform:translateX(-50%)}
+  @keyframes rise{to{transform:translateY(-145vh)}} @keyframes sway{0%,100%{margin-left:-6px}50%{margin-left:6px}}
+  header{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:8vh}
+  .title{font-size:clamp(26px,5vw,48px); font-weight:800; letter-spacing:.5px; text-shadow:0 2px 20px #ff7bbb55}
+  .subtitle{color:var(--ink-soft)}
+  .row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  .btn{display:inline-block; padding:12px 18px; border-radius:999px; border:1px solid #00000012; background:#fff; color:var(--ink); font-weight:700; cursor:pointer; box-shadow:0 8px 24px #0000000b; transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px #00000014}
+  .btn.primary{border:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff}
+  .pill{background:#fff; border:1px solid #00000010}
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(6px); background:#ffffffb0; border-bottom:1px solid #00000010}
+  nav .tabs{display:flex; gap:8px; padding:10px; justify-content:center; flex-wrap:wrap}
+  nav .tabs button{padding:10px 14px; border-radius:999px; border:0; background:#0000; cursor:pointer; font-weight:600}
+  nav .tabs button.active{background:var(--pill); box-shadow:0 4px 16px #0000000e}
+  section{display:none; margin-top:26px} section.active{display:block}
+  .card{background:#fff; border:1px solid #00000010; border-radius:18px; padding:20px; box-shadow:0 10px 30px #0000000a}
+  .steps{display:grid; gap:14px}
+  .msg{padding:14px 16px; border-radius:14px; background:#fff; border:1px dashed #00000018; box-shadow:0 6px 18px #0000000a; font-weight:600; transform:translateY(6px); opacity:0; animation:pop .35s forwards}
+  @keyframes pop{to{transform:translateY(0); opacity:1}}
+  .hud{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+  .playground{position:relative; height:360px; overflow:hidden; border-radius:16px; background:#fff}
+  .gballoon{--h:330; --t:8s; position:absolute; bottom:-100px; width:64px; height:86px; border-radius:50% 50% 46% 46%/58% 58% 42% 42%; background:radial-gradient(circle at 35% 32%, #ffffff66 0 28%, transparent 29%), hsl(var(--h) 90% 68%); box-shadow:0 8px 20px #00000018; cursor:pointer; animation:fly var(--t) linear forwards, wobble 3s ease-in-out infinite}
+  .gballoon::after{content:""; position:absolute; left:50%; top:98%; width:2px; height:100px; background:#0000001f; transform:translateX(-50%)}
+  @keyframes fly{to{transform:translateY(-120vh)}} @keyframes wobble{0%,100%{margin-left:-6px}50%{margin-left:6px}}
+  .gballoon.popped{animation:popAway .28s ease forwards!important}
+  @keyframes popAway{to{transform:scale(1.25); opacity:0}}
+  .grid{display:grid; grid-template-columns:repeat(4,minmax(90px,1fr)); gap:10px}
+  .tile{background:#fff; border:1px solid #00000012; border-radius:14px; height:76px; display:flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.6px; cursor:pointer; box-shadow:0 8px 20px #0000000d; user-select:none}
+  .tile.revealed{background:linear-gradient(145deg,#fff,#fff0); color:var(--accent)}
+  .tile.matched{background:linear-gradient(145deg,#ffe3f3,#fff); outline:2px solid #ffb6daaa}
+  .typewrap{display:grid; gap:10px}
+  .air{position:relative; height:320px; background:#fff; border-radius:16px; overflow:hidden}
+  .lballoon{--t:9s; --h:330; position:absolute; bottom:-100px; width:58px; height:78px; border-radius:50% 50% 46% 46%/58% 58% 42% 42%; background:radial-gradient(circle at 33% 30%, #ffffff66 0 28%, transparent 29%), hsl(var(--h) 90% 70%); box-shadow:0 6px 16px #0000001a; display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; cursor:default; animation:fly var(--t) linear forwards, wobble 3s ease-in-out infinite}
+  .lballoon.popped{animation:popAway .25s ease forwards!important}
+  .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-weight:700; padding:2px 8px; border-radius:8px; background:#00000007; border:1px solid #00000012}
+  .progress{height:8px; background:#00000008; border-radius:999px; overflow:hidden}
+  .progress>span{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2))}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+
+<div class="wrap">
+  <header>
+    <div class="title">Happy Birthday, <span style="color:var(--accent)">Abeera Awan</span> 🎂</div>
+    <div class="subtitle">made with love by rabiya · minimal, playful, yours</div>
+    <div class="row">
+      <button class="btn primary" id="startBtn">Start Celebration</button>
+      <button class="btn pill" id="soundBtn" aria-pressed="false">Sound: Off</button>
+      <button class="btn pill" id="testBtn">🔊 Test</button>
+    </div>
+  </header>
+
+  <nav>
+    <div class="tabs" id="tabs">
+      <button data-target="sec-intro" class="active">✨ Intro</button>
+      <button data-target="sec-game1">🎈 Game 1</button>
+      <button data-target="sec-game2">🧠 Game 2</button>
+      <button data-target="sec-game3">⌨️ Game 3</button>
+      <button data-target="sec-outro">🎁 Wrap</button>
+    </div>
+  </nav>
+
+  <section id="sec-intro" class="active">
+    <div class="card">
+      <h3 style="margin:6px 0 12px">little notes for you, abeera:</h3>
+      <div class="steps" id="steps"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="nextMsg">Next</button>
+        <button class="btn pill" id="resetMsg">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-game1">
+    <div class="card">
+      <div class="hud">
+        <div><strong>Popped:</strong> <span id="popped">0</span>/<span id="goal">10</span></div>
+        <div id="miniMsg" style="opacity:.8"></div>
+        <div class="row"><button class="btn pill" id="newWave">New Wave</button></div>
+      </div>
+      <div class="playground" id="playground" aria-label="Balloon field"></div>
+    </div>
+  </section>
+
+  <section id="sec-game2">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <h3 style="margin:0">match the vibes</h3>
+        <button class="btn pill" id="resetGrid">Shuffle</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div style="margin-top:12px; font-weight:700" id="matchStatus"></div>
+    </div>
+  </section>
+
+  <section id="sec-game3">
+    <div class="card typewrap">
+      <div><strong>Pop letters with your keyboard.</strong> target: <span class="kbd" id="wordLabel"></span></div>
+      <div class="air" id="air"></div>
+      <div class="row">
+        <button class="btn pill" id="newWord">New Word</button>
+        <div class="progress" style="flex:1; min-width:160px"><span id="keyBar"></span></div>
+      </div>
+      <div id="keyHint" style="opacity:.75"></div>
+    </div>
+  </section>
+
+  <section id="sec-outro">
+    <div class="card" style="text-align:center; font-weight:700">
+      today is yours, abeera. you’re valued, seen, and celebrated — exactly as you are. 🎈
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------- ROBUST AUDIO UNLOCK ---------- */
+let soundOn=false, audioUnlocked=false, ctx=null, master=null;
+
+function initAudio(){
+  if(ctx) return;
+  ctx = new (window.AudioContext||window.webkitAudioContext)();
+  master = ctx.createGain();
+  master.gain.value = 0.25; // louder so it’s clearly audible
+  master.connect(ctx.destination);
+}
+function unlockAudio(){
+  if(audioUnlocked) return;
+  initAudio();
+  // play 1-sample silent buffer to unlock on mobile
+  const buffer = ctx.createBuffer(1, 1, 22050);
+  const src = ctx.createBufferSource();
+  src.buffer = buffer; src.connect(master); src.start(0);
+  audioUnlocked = true;
+}
+window.addEventListener('pointerdown', unlockAudio, { once:true }); // unlock on first tap anywhere
+
+function popSound(){
+  if(!soundOn || !ctx) return;
+  // white-noise "pop" with fast decay
+  const dur = 0.12, sr = ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, Math.ceil(dur*sr), sr);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++){
+    const t = i/data.length;
+    data[i] = (Math.random()*2-1) * Math.pow(1-t, 2.2);
+  }
+  const src = ctx.createBufferSource();
+  const g = ctx.createGain();
+  g.gain.value = 0.6; // punchy
+  src.buffer = buffer; src.connect(g); g.connect(master);
+  src.start();
+}
+function chime(){
+  if(!soundOn || !ctx) return;
+  [523,659,784].forEach((f,i)=>{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine';
+    const t=ctx.currentTime+i*0.07;
+    o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.25);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.27);
+  });
+}
+
+/* ---------- NAV ---------- */
+const tabs = document.querySelectorAll('#tabs button');
+const sections = document.querySelectorAll('section');
+tabs.forEach(b=>{
+  b.addEventListener('click', ()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    b.classList.add('active');
+    sections.forEach(s=>s.classList.toggle('active', s.id===b.dataset.target));
+  });
+});
+
+/* ---------- BACKGROUND BALLOONS ---------- */
+const sky = document.getElementById('sky');
+function spawnSkyBalloon(){
+  const b = document.createElement('div');
+  b.className='balloon';
+  b.style.setProperty('--x', (4+Math.random()*92).toFixed(2));
+  b.style.setProperty('--size', (60+Math.random()*50).toFixed(0));
+  b.style.setProperty('--hue', (320+Math.random()*60).toFixed(0));
+  b.style.setProperty('--rise', (18+Math.random()*16).toFixed(2)+'s');
+  b.style.setProperty('--sway', (6+Math.random()*4).toFixed(2)+'s');
+  sky.appendChild(b);
+  setTimeout(()=>b.remove(), 40000);
+}
+setInterval(spawnSkyBalloon, 1000);
+
+/* ---------- HEADER CONTROLS ---------- */
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  unlockAudio();
+  soundOn = true;
+  document.getElementById('soundBtn').textContent = 'Sound: On';
+  document.getElementById('soundBtn').setAttribute('aria-pressed','true');
+  chime();
+  for(let i=0;i<8;i++) setTimeout(spawnSkyBalloon, i*120);
+});
+document.getElementById('soundBtn').addEventListener('click', (e)=>{
+  unlockAudio();
+  soundOn = !soundOn;
+  e.target.textContent = 'Sound: ' + (soundOn?'On':'Off');
+  e.target.setAttribute('aria-pressed', String(soundOn));
+  if(soundOn) chime();
+});
+document.getElementById('testBtn').addEventListener('click', ()=>{
+  unlockAudio(); soundOn = true;
+  document.getElementById('soundBtn').textContent = 'Sound: On';
+  chime(); setTimeout(popSound,180);
+});
+
+/* ---------- INTRO MESSAGES ---------- */
+const introMsgs = [
+  "abeera, take a breath — today is your soft reset. 🌿",
+  "you don’t have to try to be special. you just are.",
+  "your kindness changes rooms. your laugh changes days.",
+  "you’re allowed to dream bigger this year. seriously.",
+  "grateful for you. always.",
+  "happy birthday — let’s keep writing good stories."
+];
+const stepsEl = document.getElementById('steps');
+let idx = 0;
+function pushMsg(i){
+  const el = document.createElement('div');
+  el.className = 'msg';
+  el.textContent = introMsgs[i];
+  stepsEl.appendChild(el);
+  if(soundOn) chime();
+}
+document.getElementById('nextMsg').addEventListener('click', ()=>{ if(idx < introMsgs.length){ pushMsg(idx++); }});
+document.getElementById('resetMsg').addEventListener('click', ()=>{ stepsEl.innerHTML=''; idx=0; if(soundOn) popSound(); });
+pushMsg(idx++); // show first note
+
+/* ---------- GAME 1: POP RACE ---------- */
+const pg = document.getElementById('playground');
+const poppedEl = document.getElementById('popped');
+const goalEl = document.getElementById('goal');
+const miniMsg = document.getElementById('miniMsg');
+let popped = 0, goal = 10, waveLock = false;
+
+const popAffirm = ["tiny wins count.","you’re doing great.","more light, less weight.","soft day, strong heart.","today is yours."];
+
+function spawnG1Balloon(){
+  const b = document.createElement('div');
+  b.className='gballoon';
+  b.style.left = (4 + Math.random()*92) + '%';
+  b.style.setProperty('--h', (320+Math.random()*60).toFixed(0));
+  b.style.setProperty('--t', (7+Math.random()*5).toFixed(2)+'s');
+  b.addEventListener('click', ()=>{
+    if(b.classList.contains('popped')) return;
+    b.classList.add('popped');
+    popSound();
+    popped++; poppedEl.textContent=popped;
+    miniMsg.textContent = popAffirm[Math.floor(Math.random()*popAffirm.length)];
+    setTimeout(()=>b.remove(), 240);
+    if(popped>=goal){ miniMsg.textContent="unlocked: a little more happy."; chime(); }
+  }, {passive:true});
+  pg.appendChild(b);
+  setTimeout(()=>{ if(document.body.contains(b)) b.remove(); }, 13000);
+}
+function startWave(count=14){
+  if(waveLock) return;
+  waveLock=true; popped=0; poppedEl.textContent=popped; goalEl.textContent=goal;
+  miniMsg.textContent="pop what you can. nothing to prove.";
+  for(let i=0;i<count;i++) setTimeout(spawnG1Balloon, i*400);
+  setTimeout(()=>{ waveLock=false; }, count*450+3000);
+}
+document.getElementById('newWave').addEventListener('click', ()=>{ unlockAudio(); startWave(); });
+document.querySelector('button[data-target="sec-game1"]').addEventListener('click', ()=>startWave());
+
+/* ---------- GAME 2: MEMORY MATCH ---------- */
+const words = ["joy","kind","bright","soft","steady","magic","brave","loved"];
+let first=null, lock=false, matchCount=0;
+const grid = document.getElementById('grid');
+const matchStatus = document.getElementById('matchStatus');
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a; }
+function buildGrid(){
+  grid.innerHTML=''; first=null; lock=false; matchCount=0; matchStatus.textContent='';
+  shuffle([...words,...words]).forEach(w=>{
+    const t=document.createElement('button'); t.type='button'; t.className='tile'; t.dataset.word=w;
+    t.addEventListener('click', ()=>reveal(t)); grid.appendChild(t);
+  });
+}
+function reveal(t){
+  if(lock || t.classList.contains('matched') || t===first) return;
+  t.classList.add('revealed'); t.textContent=t.dataset.word; if(soundOn) popSound();
+  if(!first){ first=t; return; }
+  lock=true;
+  if(first.dataset.word===t.dataset.word){
+    setTimeout(()=>{ first.classList.add('matched'); t.classList.add('matched'); matchCount++; first=null; lock=false; if(soundOn) chime(); if(matchCount===words.length) matchStatus.textContent="clean sweep. love that for you."; }, 150);
+  } else {
+    setTimeout(()=>{ first.classList.remove('revealed'); t.classList.remove('revealed'); first.textContent=''; t.textContent=''; first=null; lock=false; }, 500);
+  }
+}
+document.getElementById('resetGrid').addEventListener('click', ()=>{ buildGrid(); if(soundOn) popSound(); });
+buildGrid();
+
+/* ---------- GAME 3: KEYPOP ---------- */
+const wordList=["ABEERA","HAPPY","BRIGHT","MAGIC","KIND","BRAVE","JOYFUL","GLOW"];
+const air=document.getElementById('air'); const wordLabel=document.getElementById('wordLabel');
+const keyBar=document.getElementById('keyBar'); const keyHint=document.getElementById('keyHint');
+let currentWord="", needCounts={}, gotCounts={}, keyRunning=false;
+
+function pickWord(){
+  currentWord = wordList[Math.floor(Math.random()*wordList.length)];
+  wordLabel.textContent = currentWord; needCounts={}; gotCounts={};
+  [...currentWord].forEach(ch=>needCounts[ch]=(needCounts[ch]||0)+1);
+  keyBar.style.width='0%'; keyHint.textContent="press the letters to pop them."; air.innerHTML=''; keyRunning=true;
+  [...currentWord].forEach((ch,i)=>setTimeout(()=>spawnLetter(ch), i*380));
+}
+function spawnLetter(ch){
+  const b=document.createElement('div'); b.className='lballoon'; b.dataset.letter=ch; b.textContent=ch;
+  b.style.left=(6+Math.random()*88)+'%'; b.style.setProperty('--h',(320+Math.random()*60).toFixed(0)); b.style.setProperty('--t',(8+Math.random()*5).toFixed(2)+'s');
+  setTimeout(()=>{ if(b.parentNode){ b.remove(); updateProgress(); } }, 13000);
+  air.appendChild(b);
+}
+function updateProgress(){
+  const totalNeed=Object.values(needCounts).reduce((a,b)=>a+b,0);
+  const have=Object.values(gotCounts).reduce((a,b)=>a+b,0);
+  keyBar.style.width=Math.min(100,Math.round(have/totalNeed*100))+'%';
+  if(have>=totalNeed){ keyHint.textContent="done. clean and tidy."; keyRunning=false; if(soundOn) chime(); for(let i=0;i<6;i++) setTimeout(spawnSkyBalloon,i*120); }
+}
+window.addEventListener('keydown', (e)=>{
+  if(!keyRunning) return;
+  const key=e.key.toUpperCase(); if(!/^[A-Z]$/.test(key)) return;
+  const candidate=[...air.querySelectorAll('.lballoon')].find(b=>b.dataset.letter===key);
+  if(candidate){ candidate.classList.add('popped'); popSound(); setTimeout(()=>candidate.remove(),240); gotCounts[key]=(gotCounts[key]||0)+1; updateProgress(); }
+  else if(soundOn && ctx){ // gentle error blip
+    const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+    o.type='square'; o.frequency.setValueAtTime(140,t); g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.09);
+  }
+});
+document.getElementById('newWord').addEventListener('click', ()=>{ unlockAudio(); pickWord(); });
+document.querySelector('button[data-target="sec-game3"]').addEventListener('click', ()=>pickWord());
+</script>
+</body>
+</html>
